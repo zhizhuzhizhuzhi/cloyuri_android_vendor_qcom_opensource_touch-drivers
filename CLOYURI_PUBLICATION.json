@@ -1,0 +1,8 @@
+{
+  "path": "vendor/qcom/opensource/touch-drivers",
+  "repository": "cloyuri_android_vendor_qcom_opensource_touch-drivers",
+  "source_revision": "93bba24688813d4dd3e424f85e0569db47edafee",
+  "history": "current source snapshot; upstream ancestry is not included",
+  "excluded_files": [],
+  "verified_upstream_test_keys": []
+}
