@@ -54,6 +54,18 @@ ifeq ($(TOUCH_DLKM_ENABLE),  true)
        KBUILD_OPTIONS += MODNAME=touch_dlkm
        KBUILD_OPTIONS += BOARD_PLATFORM=$(TARGET_BOARD_PLATFORM)
        KBUILD_OPTIONS += $(TOUCH_SELECT)
+       ifeq ($(TARGET_BOARD_PLATFORM),kalama)
+              # The first module passes one profile to the whole driver build.
+              ifneq ($(strip $(TARGET_KALAMA_TOUCH_MODULES)),)
+                     ifneq ($(words $(TARGET_KALAMA_TOUCH_MODULES)),1)
+                            $(error Select only one TARGET_KALAMA_TOUCH_MODULES profile)
+                     endif
+                     ifneq ($(filter-out fts_spi_xiaomi goodix_xiaomi,$(TARGET_KALAMA_TOUCH_MODULES)),)
+                            $(error Unsupported TARGET_KALAMA_TOUCH_MODULES profile)
+                     endif
+                     KBUILD_OPTIONS += TARGET_KALAMA_TOUCH_MODULES=$(TARGET_KALAMA_TOUCH_MODULES)
+              endif
+       endif
 
        ###########################################################
 
@@ -175,7 +187,7 @@ else ifeq ($(TARGET_BOARD_PLATFORM), pineapple)
 
 else ifeq ($(TARGET_BOARD_PLATFORM), kalama)
 
-       ifneq (, $(filter $(word 2,$(subst _, ,$(TARGET_PRODUCT))), fuxi ishtar nuwa))
+       ifeq ($(TARGET_KALAMA_TOUCH_MODULES),fts_spi_xiaomi)
 
               ###########################################################
               include $(CLEAR_VARS)
@@ -199,7 +211,7 @@ else ifeq ($(TARGET_BOARD_PLATFORM), kalama)
               include $(DLKM_DIR)/Build_external_kernelmodule.mk
               ###########################################################
 
-       else ifneq (, $(filter $(word 2,$(subst _, ,$(TARGET_PRODUCT))), vermeer))
+       else ifeq ($(TARGET_KALAMA_TOUCH_MODULES),goodix_xiaomi)
 
               ###########################################################
               include $(CLEAR_VARS)

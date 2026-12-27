@@ -7,21 +7,18 @@ ifeq ($(CONFIG_ARCH_WAIPIO), y)
 endif
 
 ifeq ($(CONFIG_ARCH_KALAMA), y)
-	ifeq ($(CONFIG_TARGET_PRODUCT_FUXI), y)
-		include $(TOUCH_ROOT)/config/gki_fuxitouch.conf
-		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_fuxitouchconf.h
-	else ifeq ($(CONFIG_TARGET_PRODUCT_ISHTAR), y)
-		include $(TOUCH_ROOT)/config/gki_ishtartouch.conf
-		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_ishtartouchconf.h
-	else ifeq ($(CONFIG_TARGET_PRODUCT_NUWA), y)
-		include $(TOUCH_ROOT)/config/gki_nuwatouch.conf
-		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_nuwatouchconf.h
-	else ifeq ($(CONFIG_TARGET_PRODUCT_VERMEER), y)
-		include $(TOUCH_ROOT)/config/gki_vermeertouch.conf
-		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_vermeertouchconf.h
-	else
+	# Android and standalone module builds select the same hardware profile.
+	ifeq ($(TARGET_KALAMA_TOUCH_MODULES),fts_spi_xiaomi)
+		include $(TOUCH_ROOT)/config/gki_kalama_fts_spi_xiaomi.conf
+		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_kalama_fts_spi_xiaomi.h
+	else ifeq ($(TARGET_KALAMA_TOUCH_MODULES),goodix_xiaomi)
+		include $(TOUCH_ROOT)/config/gki_kalama_goodix_xiaomi.conf
+		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_kalama_goodix_xiaomi.h
+	else ifeq ($(strip $(TARGET_KALAMA_TOUCH_MODULES)),)
 		include $(TOUCH_ROOT)/config/gki_kalamatouch.conf
 		LINUX_INC += -include $(TOUCH_ROOT)/config/gki_kalamatouchconf.h
+	else
+        $(error Unsupported TARGET_KALAMA_TOUCH_MODULES profile)
 	endif
 endif
 
